@@ -1,0 +1,136 @@
+APLIKASIIKHBAR2/
+│
+├─ pages/
+│  │
+│  ├─ user/                      ← layout untuk role user & guru
+│  │  ├─ header.php              ← head, CSS, judul dashboard user/guru
+│  │  ├─ navbar.php              ← navigasi atas user/guru
+│  │  ├─ sidebar.php             ← menu user (admin): siswa, kelas, absen, kehadiran, detilkehadiran, laporan, status_absen, pola jadwal, user
+│  │  ├─ sidebarguru.php         ← sidebar guru (tanpa menu kelola user)
+│  │  └─ footer.php              ← script JS dan footer dashboard user/guru
+│  │
+│  ├─ siswa/                     ← layout untuk role siswa
+│  │  ├─ header.php              ← head, CSS, judul dashboard siswa
+│  │  ├─ navbar.php              ← topbar siswa
+│  │  └─ footer.php              ← script JS dan footer dashboard siswa
+│  │
+│  └─ landing/                   ← tampilan login & halaman informasi publik
+│     ├─ header.php
+│     ├─ navbar.php
+│     └─ footer.php
+      └─ hero.php
+│     └─ sidebar_right.php
+├─ asset/
+│  ├─ dist/                      ← AdminLTE main assets
+│  │  ├─ css/
+│  │  ├─ js/
+│  │  └─ img/
+│  │
+│  └─ plugins/                   ← plugin AdminLTE
+│     ├─ datatables/
+│     ├─ chartjs/
+│     └─ summernote/
+│
+├─ views/
+│  │
+│  ├─ otentikasiuser/            ← login khusus user/admin/guru
+│  │  ├─ login.php
+│  │  ├─ logout.php
+│  │  └─ proseslogin.ph
+│  │
+│  ├─ otentikasisiswa/           ← login khusus siswa
+│  │  ├─ login.php
+│  │  ├─ logout.php
+│  │  └─ proseslogin.php
+│  │
+│  ├─ user/                      ← modul untuk admin/guru
+│  │  ├─ user/                   ← kelola user (khusus admin)
+│  │  │  ├─ prosesuser.php
+│  │  │  ├─ daftaruser.php
+│  │  │  ├─ tambahuser.php
+│  │  │  └─ edituser.php
+│  │  │
+│  │  ├─ siswa/
+│  │  │  ├─ daftarsiswa.php
+│  │  │  ├─ tambahsiswa.php
+│  │  │  ├─ editsiswa.php
+│  │  │  └─ prosessiswa.php
+│  │  │
+│  │  ├─ kelas/
+│  │  │  ├─ daftarkelas.php
+│  │  │  ├─ tambahkelas.php
+│  │  │  ├─ editkelas.php
+│  │  │  └─ proseskelas.php
+│  │  │
+│  │  ├─ polajadwal/
+│  │  │  ├─ daftarpolajadwal.php
+│  │  │  ├─ tambahpolajadwal.php
+│  │  │  ├─ edipolajadwal.php
+│  │  │  └─ prosespolajadwal.php
+│  │  │
+│  │  ├─ statusabsen/
+│  │  │  ├─ daftarstatus.php
+│  │  │  ├─ tambahstatus.php
+│  │  │  ├─ editstatus.php
+│  │  │  └─ prosesstatus.php
+│  │  │
+│  │  ├─ absen/
+│  │  │  ├─ daftarabsen.php
+│  │  │  └─ prosesabsen.php
+         └─ editabsen.php
+│  │  │
+│  │  ├─ kehadiran/
+│  │  │  ├─ daftarkehadiran.php     ← tabel kehadiran per hari
+│  │  │  ├─ tambahkehadiran.php
+│  │  │  ├─ editkehadiran.php
+│  │  │  └─ proseskahadiran.php
+│  │  │
+│  │  ├─ detilkehadiran/
+│  │  │  ├─ daftardetil.php         ← detail per siswa
+│  │  │  ├─ tambahdetil.php
+│  │  │  ├─ editdetil.php
+│  │  │  └─ prosesdetil.php
+│  │  │
+│  │  ├─ laporan/
+│  │  │  ├─ daftarlaporan.php
+│  │  │  ├─ filterlaporan.php
+│  │  │  └─ cetaklaporan.php
+│  │  │
+│  │  ├─ dashboardadmin.php         ← dashboard admin
+│  │  └─ dashboardguru.php          ← dashboard guru (tanpa kelola user)
+│  │
+│  ├─ siswa/
+│  │  ├─ dashboardsiswa.php         ← informasi profil siswa & kelas
+│  │  ├─ absen.php                  ← untuk absen masuk/pulang
+│  │  └─ historikehadiran.php       ← tabel riwayat absen siswa
+│  │
+│  └─ landing/
+│     ├─ home.php
+│     ├─ tentang.php
+│     ├─ kontak.php
+│     ├─ panduan.php
+│     └─ 404.php
+│
+├─ includes/
+│  ├─ koneksi.php                  ← koneksi database utama
+│  ├─ konfig.php                   ← base_url, site_name, timezone
+│  ├─ ceksession.php               ← validasi login user & siswa
+│  ├─ fungsiupload.php             ← upload foto (siswa/kelas/user)
+│  ├─ fungsivalidasi.php           ← sanitasi & validasi form
+│  └─ htaccess/                    ← backup .htaccess keamanan
+│
+├─ uploads/
+│  ├─ siswa/                       ← foto profil siswa
+│  ├─ user/                        ← foto profil user/admin/guru
+│  ├─ kelas/                       ← gambar/icon kelas (opsional)
+│  ├─ absen/                       ← foto bukti absen (opsional)
+│  └─ .htaccess
+│
+├─ database/
+│  └─ absensisiswa.sql             ← dump database
+│
+├─ dashboard.php                    ← routing backend (admin/guru/siswa)
+├─ index.php                        ← routing landing (public)
+├─ .htaccess                        ← rewrite URL & keamanan
+├─ README.md                        ← dokumentasi
+└─ struktur.txt                     ← file struktur folder ini

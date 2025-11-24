@@ -1,0 +1,38 @@
+/* ============================================
+   CUSTOM STYLE — PERLEBAR SIDEBAR ADMINLTE
+   ============================================ */
+
+/* Lebar sidebar normal */
+.main-sidebar {
+    width: 240px !important;        /* 240–250 sudah cukup, 270 agak lebar */
+}
+
+/* Sesuaikan konten ketika sidebar normal */
+.content-wrapper,
+.main-header,
+.main-footer {
+    margin-left: 240px !important;  /* harus SAMA dengan lebar sidebar */
+}
+
+/* Saat sidebar collapse */
+.sidebar-mini.sidebar-collapse .main-sidebar {
+    width: 80px !important;
+}
+
+.sidebar-mini.sidebar-collapse .content-wrapper,
+.sidebar-mini.sidebar-collapse .main-header,
+.sidebar-mini.sidebar-collapse .main-footer {
+    margin-left: 80px !important;   /* SAMA dengan lebar sidebar collapse */
+}
+
+/* Padding dalam konten (jarak dari tepi, bukan dari sidebar) */
+.content-wrapper {
+    padding: 15px 20px !important;  /* boleh kamu kecilkan/besarkan sesuai selera */
+}
+
+/* Rapikan foto user */
+.main-sidebar .user-panel .image img {
+    width: 38px !important;
+    height: 38px !important;
+    object-fit: cover;
+}
