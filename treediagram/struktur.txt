@@ -101,7 +101,7 @@ APLIKASIIKHBAR2/
 │  │
 │  ├─ siswa/
 │  │  ├─ dashboardsiswa.php         ← informasi profil siswa & kelas
-│  │  ├─ absen.php                  ← untuk absen masuk/pulang
+│  │  ├─ prosesabsen.php                  ← untuk absen masuk/pulang
 │  │  └─ historikehadiran.php       ← tabel riwayat absen siswa
 │  │
 │  └─ landing/

@@ -117,18 +117,12 @@ $hal = $_GET['hal'] ?? 'home';
             <!-- Right menu -->
             <ul class="navbar-nav ml-auto align-items-lg-center">
 
-                <!-- Dropdown Register -->
-                <li class="nav-item dropdown mr-2">
-                    <a class="btn btn-success btn-sm dropdown-toggle"
-                       href="#" id="registerDropdown"
-                       role="button" data-toggle="dropdown"
-                       aria-haspopup="true" aria-expanded="false">
-                        Register
+                <!-- TOMBOL REGISTER HANYA UNTUK SISWA -->
+                <li class="nav-item mr-2">
+                    <a href="<?= BASE_URL ?>?hal=register_siswa"
+                       class="btn btn-success btn-sm">
+                        Register Siswa
                     </a>
-                    <div class="dropdown-menu dropdown-menu-right">
-                        <a class="dropdown-item" href="<?= BASE_URL ?>?hal=register_siswa">Siswa</a>
-                        <a class="dropdown-item" href="<?= BASE_URL ?>?hal=register_user">User</a>
-                    </div>
                 </li>
 
                 <li class="nav-item mr-2">

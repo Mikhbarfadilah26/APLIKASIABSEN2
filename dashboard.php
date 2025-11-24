@@ -1,9 +1,9 @@
 <?php
 // =======================================================
-// File: dashboard.php (File utama setelah login)
+// File: dashboard.php (Router Utama Backend)
 // =======================================================
 
-// --- DEBUG ERROR (opsional) ---
+// --- DEBUG ERROR (opsional, bisa dimatikan di produksi) ---
 ini_set('display_errors', 1);
 ini_set('display_startup_errors', 1);
 error_reporting(E_ALL);
@@ -14,7 +14,9 @@ require_once INCLUDES_PATH . 'konfig.php';
 require_once INCLUDES_PATH . 'koneksi.php';
 
 // --- SESSION ---
-if (session_status() === PHP_SESSION_NONE) session_start();
+if (session_status() === PHP_SESSION_NONE) {
+    session_start();
+}
 require_once INCLUDES_PATH . 'ceksession.php';
 
 // --- CEK ROLE LOGIN ---
@@ -25,19 +27,26 @@ if (!in_array($role, ['admin', 'guru', 'siswa'])) {
     exit;
 }
 
-// --- PENENTUAN LAYOUT & FOLDER VIEW ---
+/*
+|-------------------------------------------------------------
+| PENENTUAN LAYOUT & FOLDER VIEW PER ROLE
+|-------------------------------------------------------------
+| - admin : layout pages/user, view di views/user
+| - guru  : layout pages/user, view di views/user
+| - siswa : layout pages/siswa, view di views/siswa
+*/
 switch ($role) {
     case 'admin':
     case 'guru':
-        $layoutPath  = 'pages/user';     // header / navbar / sidebar admin & guru
-        $viewFolder  = 'views/user';     // konten admin & guru
-        $defaultPage = 'dashboarduser';  // file default admin dan guru
+        $layoutPath  = 'pages/user';        // header/navbar/sidebar/footer
+        $viewFolder  = 'views/user';        // file tampilan admin & guru
+        $defaultPage = 'dashboarduser';     // file: views/user/dashboarduser.php
         break;
 
     case 'siswa':
-        $layoutPath  = 'pages/siswa';    // header / navbar siswa
-        $viewFolder  = 'views/siswa';    // konten siswa
-        $defaultPage = 'dashboardsiswa'; // file default siswa
+        $layoutPath  = 'pages/siswa';
+        $viewFolder  = 'views/siswa';
+        $defaultPage = 'dashboardsiswa';    // file: views/siswa/dashboardsiswa.php
         break;
 }
 
@@ -52,44 +61,47 @@ $halParts   = explode('/', $hal);
 $fileName   = array_pop($halParts);
 $folderPath = implode('/', $halParts);
 
-// Contoh final path: BASE_PATH/views/siswa/formabsen.php
-$filePath = BASE_PATH . '/' . $viewFolder . '/' .
-           ($folderPath ? $folderPath . '/' : '') .
-           $fileName . '.php';
+$filePath = BASE_PATH . '/' . $viewFolder . '/'
+          . ($folderPath ? $folderPath . '/' : '')
+          . $fileName . '.php';
 
-// Jika file tidak ditemukan → fallback defaultPage
+// --- CEK APAKAH INI FILE "PROSES*" ---
+$isProcessFile = (strpos($fileName, 'proses') === 0);
+
+// --- JIKA FILE PROSES, LANGSUNG EKSEKUSI TANPA HTML WRAPPER ---
+if ($isProcessFile && file_exists($filePath)) {
+    include $filePath;  // contoh: views/siswa/prosesabsen.php
+    exit;               // pastikan tidak lanjut render HTML
+}
+
+// --- JIKA FILE TAMPILAN TIDAK ADA → FALLBACK KE DEFAULT PAGE ---
 if (!file_exists($filePath)) {
     $filePath = BASE_PATH . '/' . $viewFolder . '/' . $defaultPage . '.php';
 }
 ?>
 <!DOCTYPE html>
 <html lang="id">
-
 <head>
     <?php include BASE_PATH . '/' . $layoutPath . '/header.php'; ?>
 </head>
-
 <body class="hold-transition sidebar-mini">
 <div class="wrapper">
 
-    <!-- NAVBAR -->
     <?php include BASE_PATH . '/' . $layoutPath . '/navbar.php'; ?>
 
-    <!-- SIDEBAR (khusus admin & guru) -->
     <?php if ($role !== 'siswa'): ?>
         <?php
-            $sidebarGuru   = BASE_PATH . '/' . $layoutPath . '/sidebarguru.php';
-            $sidebarDefault = BASE_PATH . '/' . $layoutPath . '/sidebar.php';
+        $sidebarGuru    = BASE_PATH . '/' . $layoutPath . '/sidebarguru.php';
+        $sidebarDefault = BASE_PATH . '/' . $layoutPath . '/sidebar.php';
 
-            if ($role === 'guru' && file_exists($sidebarGuru)) {
-                include $sidebarGuru;
-            } elseif (file_exists($sidebarDefault)) {
-                include $sidebarDefault;
-            }
+        if ($role === 'guru' && file_exists($sidebarGuru)) {
+            include $sidebarGuru;
+        } elseif (file_exists($sidebarDefault)) {
+            include $sidebarDefault;
+        }
         ?>
     <?php endif; ?>
 
-    <!-- KONTEN UTAMA -->
     <div class="content-wrapper">
         <section class="content">
             <div class="container-fluid">
@@ -98,7 +110,6 @@ if (!file_exists($filePath)) {
         </section>
     </div>
 
-    <!-- FOOTER -->
     <?php include BASE_PATH . '/' . $layoutPath . '/footer.php'; ?>
 
 </div>

@@ -19,23 +19,15 @@ unset($_SESSION['login_error']);
       background: #ffffff; 
     }
 
-    /* --- PERBAIKAN: Mengatur lebar kolom agar form menjadi lebih sentris --- */
-    /* Kita ganti col-md-6 menjadi col-md-4 agar form lebih fokus di tengah */
-    /* atau biarkan col-md-6, tapi pastikan form-card memiliki max-width yang tepat */
-
-    /* Menghapus atau menimpa kelas Bootstrap yang mungkin membatasi form terlalu jauh ke kiri/kanan */
     .row.justify-content-center.w-100 {
-        /* Pastikan elemen row menggunakan justify-content: center (default Bootstrap) */
         justify-content: center !important; 
     }
     
     .col-md-6.fade-in-up-login {
-        /* Menggunakan max-width yang lebih kecil pada kolom untuk memusatkan form yang sudah kecil */
-        max-width: 420px; /* Lebar maksimum form */
-        flex: 0 0 auto; /* Nonaktifkan properti flex default col-md-6 jika bermasalah */
+        max-width: 420px;
+        flex: 0 0 auto;
         width: 100%;
     }
-    /* --- END PERBAIKAN --- */
 
     .login-card-siswa {
       background: #ffffff;
@@ -45,8 +37,8 @@ unset($_SESSION['login_error']);
       position: relative;
       overflow: hidden;
       width: 100%;
-      max-width: 420px; /* lebar form */
-      margin: 0 auto; /* Memastikan form card benar-benar di tengah kolomnya */
+      max-width: 420px;
+      margin: 0 auto;
     }
 
     .school-logo {
@@ -153,6 +145,16 @@ unset($_SESSION['login_error']);
               Masuk ke Dashboard
             </button>
           </form>
+
+          <!-- TAMBAHAN: AJAKAN REGISTRASI JIKA BELUM PUNYA AKUN -->
+          <div class="text-center mt-3">
+            <small>
+              Belum punya akun? 
+              <a href="index.php?hal=register_siswa">
+                Ayo registrasi dulu di sini.
+              </a>
+            </small>
+          </div>
 
           <div class="text-center mt-3">
             <a href="index.php?hal=home" class="small">

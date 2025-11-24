@@ -36,12 +36,10 @@ if ($halaman === 'logout_user') {
 }
 
 // ======================
-// 2. PROSES REGISTER USER/ADMIN
+// 2. (REGISTER USER DIHAPUS) 
+//    — tidak ada lagi prosesregister_user
 // ======================
-if ($halaman === 'register_user' && $aksi === 'prosesregister') {
-    include VIEWS_PATH . 'otentikasiuser/prosesregister.php';
-    exit;
-}
+
 
 // ======================
 // 3. ROUTING HALAMAN
@@ -71,9 +69,10 @@ switch ($halaman) {
     case 'login_siswa':
         $file_view = VIEWS_PATH . 'otentikasisiswa/login.php';
         break;
-        case 'hashbycrypt':   // ← TAMBAHAN BARU
-    $file_view = VIEWS_PATH . 'landing/hashbycrypt.php';
-    break;
+
+    case 'hashbycrypt':   // ← TAMBAHAN BARU
+        $file_view = VIEWS_PATH . 'landing/hashbycrypt.php';
+        break;
 
     case 'register_siswa':
         $file_view = VIEWS_PATH . 'otentikasisiswa/register_siswa.php';
@@ -83,9 +82,9 @@ switch ($halaman) {
         $file_view = VIEWS_PATH . 'otentikasiuser/login.php';
         break;
 
-    case 'register_user':
-        $file_view = VIEWS_PATH . 'otentikasiuser/register.php';
-        break;
+    // case 'register_user':  // ← DIHAPUS, tidak dipakai lagi
+    //     $file_view = VIEWS_PATH . 'otentikasiuser/register.php';
+    //     break;
 
     case 'dashboard':
         include __DIR__ . '/dashboard.php';

@@ -26,7 +26,12 @@ if (empty($nis)) {
 }
 
 $stmt = $koneksi->prepare("
-    SELECT siswa.idsiswa, siswa.namasiswa, siswa.nis, kelas.namakelas
+    SELECT 
+        siswa.idsiswa, 
+        siswa.namasiswa, 
+        siswa.nis, 
+        siswa.status,
+        kelas.namakelas
     FROM siswa
     JOIN kelas ON siswa.idkelas = kelas.idkelas
     WHERE siswa.nis = ?
@@ -52,13 +57,28 @@ if ($res->num_rows === 0) {
 $data = $res->fetch_assoc();
 $stmt->close();
 
-// SET SESSION
-$_SESSION['role']      = 'siswa';
-$_SESSION['idsiswa']   = $data['idsiswa'];
-$_SESSION['namasiswa'] = $data['namasiswa'];
-$_SESSION['kelas']     = $data['namakelas'];
-$_SESSION['nis']       = $data['nis'];
-$_SESSION['is_logged_in'] = true;
+// =======================================
+// Cek status akun siswa
+// =======================================
+if ($data['status'] !== 'disetujui') {
+    $pesan = ($data['status'] === 'pending')
+        ? "Akun Anda masih pending, tunggu persetujuan admin"
+        : "Akun Anda ditolak admin";
+
+    // Simpan pesan ke session agar bisa ditampilkan di form login_siswa
+    $_SESSION['error'] = $pesan;
+
+    header("Location: " . BASE_URL . "?hal=login_siswa");
+    exit;
+}
+
+// SET SESSION (hanya jika status disetujui)
+$_SESSION['role']          = 'siswa';
+$_SESSION['idsiswa']       = $data['idsiswa'];
+$_SESSION['namasiswa']     = $data['namasiswa'];
+$_SESSION['kelas']         = $data['namakelas'];
+$_SESSION['nis']           = $data['nis'];
+$_SESSION['is_logged_in']  = true;
 
 // Redirect ke dashboard
 header("Location: " . BASE_URL . "?hal=dashboard");

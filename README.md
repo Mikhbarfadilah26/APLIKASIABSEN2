@@ -1,30 +1,121 @@
-# CMSMAHDI
+ABSENSI SISWA IKHBAR2
 
-Sistem Manajemen Konten dua peran (Admin & Editor) buatan lokal 🇮🇩  
-Dibangun dengan PHP murni dan struktur modular.
+Sistem Informasi Absensi 3 Peran (Admin, Guru, Siswa)
+Dibangun menggunakan PHP murni, struktur modular, dan mudah dikembangkan.
 
-## 📂 Struktur Utama
-- `dashboard.php` → pusat routing backend (admin & editor)
-- `index.php` → pusat routing publik (landing)
-- `includes/` → koneksi, fungsi, dan keamanan
-- `views/` → semua tampilan (publik, admin, editor)
-- `assets/` → CSS, JS, gambar
-- `db/` → file SQL, backup, dan konfigurasi database
+📂 Struktur Utama
 
-## 🧩 Fitur
-- Multi-role (admin/editor)
-- CRUD artikel, kategori, komentar
-- Log aktivitas pengguna
-- Sistem login dengan keamanan dasar
-- Layout terpisah: publik dan backend
+Struktur dioptimalkan agar rapi, scalable, dan jelas per-role.
 
-## ⚙️ Instalasi
-1. Import file `db/cmsmahdi.sql` ke database MySQL
-2. Ubah konfigurasi koneksi di `includes/koneksi.php`
-3. Jalankan di browser: `http://localhost/cmsmahdi/`
-4. Login dengan user:
-   - **Username:** `adminmahdi`
-   - **Password:** `admin123`
+dashboard.php → pusat routing backend (admin & guru)
 
-## 📜 Lisensi
-Dibuat untuk keperluan belajar dan pengembangan internal.
+index.php → routing publik (landing)
+
+siswa.php → routing khusus dashboard siswa
+
+includes/ → koneksi, fungsi umum, middleware akses
+
+pages/user/ → layout backend admin & guru (header, navbar, sidebar, footer)
+
+pages/siswa/ → layout dashboard siswa
+
+views/
+
+views/admin/ → modul admin
+
+views/guru/ → modul guru
+
+views/siswa/ → modul siswa
+
+views/absen/ → logika absensi
+
+views/auth/ → login/logout
+
+views/landing/ → tampilan publik
+
+assets/ → CSS, JS, gambar, ikon
+
+db/ → SQL dan konfigurasi database
+
+🧩 Fitur Utama
+
+Fitur difokuskan untuk memenuhi kebutuhan sekolah dasar–menengah.
+
+🔒 Multi-Role (Admin / Guru / Siswa)
+
+Admin
+
+Manajemen siswa
+
+Manajemen guru
+
+Manajemen kelas
+
+Rekap absensi global
+
+Laporan PDF / Excel
+
+Dashboard statistik lengkap
+
+Guru
+
+Rekap absensi kelas yang diajar
+
+Melihat siswa di kelasnya
+
+Input keterangan tambahan kehadiran (opsional)
+
+Dashboard ringkas (harian/mingguan)
+
+Siswa
+
+Isi absensi (foto + device)
+
+Melihat riwayat pribadi
+
+Dashboard sederhana
+
+Edit profil sendiri
+
+🧱 Modul Backend
+Admin
+
+admin/siswa/* → CRUD siswa
+
+admin/kelas/* → CRUD kelas
+
+admin/guru/* → CRUD guru
+
+admin/rekap/* → rekapitulasi harian/bulanan
+
+admin/laporan/* → export laporan
+
+admin/dashboard.php
+
+Guru
+
+guru/kelas/* → lihat siswa kelasnya
+
+guru/rekap/* → rekap absensi kelas
+
+guru/dashboard.php
+
+Siswa
+
+siswa/formabsen.php
+
+siswa/riwayat.php
+
+siswa/dashboard.php
+
+🔐 Akses Role
+Modul / Folder	Admin	Guru	Siswa
+Dashboard backend	✅	✅	❌
+Dashboard siswa	❌	❌	✅
+CRUD Siswa	✅	❌	❌
+CRUD Kelas	✅	❌	❌
+CRUD Guru	✅	❌	❌
+Rekap absensi	✅	✅	❌
+Absensi diri	❌	❌	✅
+Laporan (PDF/Excel)	✅	⚠️	❌
+Profil	✅	✅	✅

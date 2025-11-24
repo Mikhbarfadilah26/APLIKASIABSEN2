@@ -7,7 +7,8 @@ $namasiswa = $_SESSION['namasiswa'] ?? 'Siswa';
 $nis       = $_SESSION['nis'] ?? '-';
 
 if (!function_exists('judul_halaman_siswa')) {
-    function judul_halaman_siswa() {
+    function judul_halaman_siswa()
+    {
         $hal = $_GET['hal'] ?? 'dashboardsiswa';
         if ($hal === 'dashboardsiswa') return 'Dashboard Siswa';
         $parts = explode('/', $hal);
@@ -26,10 +27,6 @@ if (!function_exists('judul_halaman_siswa')) {
 
         <li class="nav-item d-none d-sm-inline-block">
             <a href="dashboard.php" class="nav-link">Beranda</a>
-        </li>
-
-        <li class="nav-item d-none d-sm-inline-block">
-            <a href="dashboard.php?hal=formabsen" class="nav-link">Form Absen</a>
         </li>
 
         <li class="nav-item d-none d-sm-inline-block">
@@ -53,8 +50,8 @@ if (!function_exists('judul_halaman_siswa')) {
             <ul class="dropdown-menu dropdown-menu-right">
                 <li>
                     <a class="dropdown-item"
-                       href="<?= BASE_URL; ?>index.php?hal=home&aksi=logout"
-                       onclick="return confirm('Yakin ingin logout?');">
+                        href="<?= BASE_URL; ?>index.php?hal=home&aksi=logout"
+                        onclick="return confirm('Yakin ingin logout?');">
                         <i class="fas fa-sign-out-alt mr-2"></i> Logout
                     </a>
                 </li>
@@ -70,34 +67,47 @@ if (!function_exists('judul_halaman_siswa')) {
 </div>
 
 <style>
-/* Container running text */
-.running-text-container {
-    overflow: hidden; 
-    max-width: 400px;
-    display: flex; 
-    align-items: center;
-}
+    /* Container running text */
+    .running-text-container {
+        overflow: hidden;
+        max-width: 400px;
+        display: flex;
+        align-items: center;
+    }
 
-/* Teks yang berjalan */
-#runningText {
-    white-space: nowrap;
-    display: inline-block;
-    padding-left: 100%;
-    animation: scrollText 20s linear infinite;
-    color: #007bff;
-    font-weight: 500;
-}
+    /* Teks yang berjalan */
+    #runningText {
+        white-space: nowrap;
+        display: inline-block;
+        padding-left: 100%;
+        animation: scrollText 20s linear infinite;
+        color: #007bff;
+        font-weight: 500;
+    }
 
-/* Animasi */
-@keyframes scrollText {
-    0%   { transform: translateX(100%); }
-    100% { transform: translateX(-100%); }
-}
+    /* Animasi */
+    @keyframes scrollText {
+        0% {
+            transform: translateX(100%);
+        }
 
-/* Media query untuk responsivitas */
-@media (max-width: 576px) {
-    .small-box .inner h3 { font-size: 1.6rem; }
-    .small-box p { font-size: 0.9rem; }
-    .card-header h6 { font-size: 0.9rem; }
-}
+        100% {
+            transform: translateX(-100%);
+        }
+    }
+
+    /* Media query untuk responsivitas */
+    @media (max-width: 576px) {
+        .small-box .inner h3 {
+            font-size: 1.6rem;
+        }
+
+        .small-box p {
+            font-size: 0.9rem;
+        }
+
+        .card-header h6 {
+            font-size: 0.9rem;
+        }
+    }
 </style>
